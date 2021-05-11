@@ -11,5 +11,5 @@ Welcome to the libhttp wiki!
 -  [LibHTTP doc's](libhttp.md)
 
 ### Example and Usage
-- [Some code examples](../Examples/)
+- [Some code examples](../tree/master/Examples)
 - [Usage](usage.md)
