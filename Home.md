@@ -2,14 +2,14 @@ Welcome to the libhttp wiki!
 
 ## Documentations
 ### Installation and more
-- [Compilation](Docs/make.md#Compilation)
-- [Installation](Docs/make.md#Installation)
-- [Uninstallation](Docs/make.md#Uninstallation)
-- [Clean](Docs/make.md#Clean)
+- [Compilation](make.md#Compilation)
+- [Installation](make.md#Installation)
+- [Uninstallation](make.md#Uninstallation)
+- [Clean](make.md#Clean)
 
 ### Library documentation
--  [LibHTTP doc's](Docs/libhttp.md)
+-  [LibHTTP doc's](libhttp.md)
 
 ### Example and Usage
-- [Some code examples](Examples/)
-- [Usage](Examples/usage.md)
+- [Some code examples](../Examples/)
+- [Usage](usage.md)
