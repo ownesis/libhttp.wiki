@@ -173,7 +173,6 @@ enum HTTPerr {
 ## Method
 ```c
 enum Method {
-    UNKNOWN = 0,
     GET,
     PUT,
     POST,
@@ -183,6 +182,7 @@ enum Method {
     OPTIONS,
     TRACE,
     PATCH,
+    M-SEARCH
 };
 ```
 
@@ -193,7 +193,7 @@ struct HTTP {
     struct _array_str array_code;
     struct _Request req;
     struct _Response res;
-    char version;
+    version_t version;
     char *array_str_ver[5];
 
     struct HTTPList *headers;
@@ -206,7 +206,7 @@ struct HTTP {
 ```c
 struct HTTPBody {
     char *data;
-    ssize_t size;
+    size_t size;
 };
 ```
 
@@ -215,8 +215,8 @@ struct HTTPBody {
 struct HTTPDict {
     char *key;
     char *val;
-    ssize_t key_len;
-    ssize_t val_len;
+    size_t key_len;
+    size_t val_len;
 };
 ```
 ## HTTPList
