@@ -13,3 +13,6 @@ Welcome to the libhttp wiki!
 ### Example and Usage
 - [Some code examples](../tree/master/Examples)
 - [Usage](usage)
+
+## Fuzzing
+- [Fuzzing test](fuzzing)
