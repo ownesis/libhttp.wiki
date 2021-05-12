@@ -39,8 +39,8 @@
 - [**HTTP_version_to_str**](#HTTP_version_to_str)(HTTP_t \*, version_t);
 - [**HTTP_make_raw_request**](#HTTP_make_raw_request)(HTTP_t \*, void \*, size_t);
 - [**HTTP_make_raw_response**](#HTTP_make_raw_response)(HTTP_t \*, void \*, size_t);
-- [**HTTP_read_body**](#HTTP_read_body)(HTTP_t \*, void \*, ssize_t);
-- [**HTTP_write_body**](#HTTP_write_body)(HTTP_t \*, void \*, ssize_t);
+- [**HTTP_read_body**](#HTTP_read_body)(HTTP_t \*, void \*, size_t);
+- [**HTTP_write_body**](#HTTP_write_body)(HTTP_t \*, void \*, size_t);
 - [**HTTP_get_body_ptr**](#HTTP_get_body_ptr)(HTTP_t \*);
 - [**HTTP_parse_req_raw**](#HTTP_parse_req_raw)(HTTP_t \*, void \*, size_t);
 - [**HTTP_parse_res_raw**](#HTTP_parse_res_raw)(HTTP_t \*, void \*, size_t);
@@ -58,8 +58,6 @@ enum Version {
     HTTPv0_9 = 0,
     HTTPv1_0,
     HTTPv1_1,
-    HTTPv2,
-    HTTPv3
 };
 ```
 ## status_code
@@ -197,7 +195,7 @@ struct HTTP {
     char *array_str_ver[5];
 
     struct HTTPList *headers;
-    ssize_t headers_len;
+    size_t headers_len;
     struct HTTPBody body;
 };
 ```
@@ -361,7 +359,7 @@ Get version of http.
 
 ## HTTP_get_path_len
 ```c
-ssize_t HTTP_get_path_len(const HTTP_t *http);
+size_t HTTP_get_path_len(const HTTP_t *http);
 ```
 Get len of path in http.
 
@@ -373,7 +371,7 @@ Get len of path in http.
 
 ## HTTP_get_body_size
 ```c
-ssize_t HTTP_get_body_size(const HTTP_t *http);
+size_t HTTP_get_body_size(const HTTP_t *http);
 ```
  Get size of http body.
 
@@ -385,7 +383,7 @@ ssize_t HTTP_get_body_size(const HTTP_t *http);
 
 ## HTTP_get_response_totalsize
 ```c
-ssize_t HTTP_get_response_totalsize(HTTP_t *http);
+size_t HTTP_get_response_totalsize(HTTP_t *http);
 ```
 Get total size of response http.
 
@@ -397,7 +395,7 @@ Get total size of response http.
 
 ## HTTP_get_request_totalsize
 ```c
-ssize_t HTTP_get_request_totalsize(HTTP_t *http);
+size_t HTTP_get_request_totalsize(HTTP_t *http);
 ```
 Get total size of request http.
 
@@ -409,7 +407,7 @@ Get total size of request http.
 
 ## HTTP_get_res_head_len
 ```c
-ssize_t HTTP_get_res_head_len(HTTP_t *http);
+size_t HTTP_get_res_head_len(HTTP_t *http);
 ```
 Get len of head of response HTTP.
 Typically is `HTTP_get_res_totalsize()` without body size.
@@ -422,7 +420,7 @@ Typically is `HTTP_get_res_totalsize()` without body size.
 
 ## HTTP_get_req_head_len
 ```c
-ssize_t HTTP_get_req_head_len(HTTP_t *http);
+size_t HTTP_get_req_head_len(HTTP_t *http);
 ```
 Get len of head of request HTTP.
 Typically is [HTTP_get_req_totalsize](#HTTP_get_req_totalsize) without body size.
@@ -595,7 +593,7 @@ Make raw response HTTP
 
 ## HTTP_read_body
 ```c
-ssize_t HTTP_read_body(HTTP_t *http, void *buf, ssize_t nbyte);
+size_t HTTP_read_body(HTTP_t *http, void *buf, size_t nbyte);
 ```
 Copy `nbyte` byte of body http inside `buf`.
 
@@ -613,7 +611,7 @@ Copy `nbyte` byte of body http inside `buf`.
 
 ## HTTP_write_body
 ```c
-ssize_t HTTP_write_body(HTTP_t *http, void *buf, ssize_t nbyte);
+size_t HTTP_write_body(HTTP_t *http, void *buf, size_t nbyte);
 ```
 Copy `nbyte` byte of `buf` inside http body.
 
