@@ -166,6 +166,9 @@ enum status_code {
 enum HTTPerr {
     HTTP_ERR = 0,
     HTTP_OK,
+    HTTP_METHOD_ERR,
+    HTTP_VERSION_ERR,
+    HTTP_STATUS_ERR
 };
 ```
 ## Method
@@ -460,7 +463,7 @@ Set status code HTTP.
 > status_code enumeration.
 
 - Return
-> HTTP_OK or HTTP_ERR.
+> `HTTP_OK` or `HTTP_ERR`.
 
 ## HTTP_set_method
 ```c
@@ -475,7 +478,7 @@ Set method HTTP.
 > method_t enumeration.
 
 - Return
-> HTTP_OK or HTTP_ERR
+> `HTTP_OK` or `HTTP_ERR`.
 
 ## HTTP_set_version
 ```c
@@ -490,7 +493,7 @@ Set version HTTP.
 > version_t enumeration.
 
 - Return
-> HTTP_OK or HTTP_ERR
+> `HTTP_OK` or `HTTP_ERR`.
 
 ## HTTP_set_header
 ```c
@@ -508,7 +511,7 @@ Set header HTTP.
 > String value.
 
 - Return
-> HTTP_OK or HTTP_ERR
+> `HTTP_OK` or `HTTP_ERR`.
 
 ## HTTP_set_path
 ```c
@@ -523,7 +526,7 @@ Set path http.
 > String path.
 
 - Return
-> HTTP_OK or HTTP_ERR
+> `HTTP_OK` or `HTTP_ERR`.
 
 ## HTTP_method_to_str
 ```c
@@ -656,7 +659,7 @@ Parse http raw request.
 > Size of `raw`.
 
 - Return
-> HTTP_OK or HTTP_ERR
+> `HTTP_OK`, `HTTP_METHOD_ERR`, `HTTP_VERSION_ERR` or `HTTP_ERR`.
 
 ## HTTP_parse_res_raw
 ```c
@@ -674,7 +677,7 @@ Parse http raw response.
 > Size of `raw`.
 
 - Return
-> HTTP_OK or HTTP_ERR
+> `HTTP_OK`, `HTTP_VERSION_ERR`, `HTTP_STATUS_ERR` or `HTTP_ERR`.
 
 ## HTTP_show_header
 ```c
