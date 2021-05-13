@@ -29,10 +29,15 @@
 - [**HTTP_get_request_totalsize**](#HTTP_get_request_totalsize)(HTTP_t \*);
 - [**HTTP_get_res_head_len**](#HTTP_get_res_head_len)(HTTP_t \*);
 - [**HTTP_get_req_head_len**](#HTTP_get_req_head_len)(HTTP_t \*);
+- [**HTTP_get_body_ptr**](#HTTP_get_body_ptr)(HTTP_t \*);
+- [**HTTP_get_nb_headers**](#HTTP_get_nb_headers)(HTTP_t \*);
+- [**HTTP_get_nb_query**](#HTTP_get_nb_query)(HTTP_t \*);
+- [**HTTP_query_get_val_with_key**](#HTTP_headers_get_val_with_key)(HTTP_t   \*, const char \*);
 - [**HTTP_headers_get_val_with_key**](#HTTP_headers_get_val_with_key)(HTTP_t   \*, const char \*);
 - [**HTTP_set_status_code**](#HTTP_set_status_code)(HTTP_t \*, status_code_t);
 - [**HTTP_set_method**](#HTTP_set_method)(HTTP_t \*, method_t);
 - [**HTTP_set_version**](#HTTP_set_version)(HTTP_t \*, version_t);
+- [**HTTP_set_query**](#HTTP_set_header)(HTTP_t \*, const char \*, const char \*);
 - [**HTTP_set_header**](#HTTP_set_header)(HTTP_t \*, const char \*, const char \*);
 - [**HTTP_set_path**](#HTTP_set_path)(HTTP_t \*, char \*);
 - [**HTTP_method_to_str**](#HTTP_method_to_str)(HTTP_t \*, method_t);
@@ -41,11 +46,13 @@
 - [**HTTP_make_raw_response**](#HTTP_make_raw_response)(HTTP_t \*, void \*, size_t);
 - [**HTTP_read_body**](#HTTP_read_body)(HTTP_t \*, void \*, size_t);
 - [**HTTP_write_body**](#HTTP_write_body)(HTTP_t \*, void \*, size_t);
-- [**HTTP_get_body_ptr**](#HTTP_get_body_ptr)(HTTP_t \*);
 - [**HTTP_parse_req_raw**](#HTTP_parse_req_raw)(HTTP_t \*, void \*, size_t);
 - [**HTTP_parse_res_raw**](#HTTP_parse_res_raw)(HTTP_t \*, void \*, size_t);
+- [**HTTP_parse_query**](#HTTP_parse_query)(HTTP_t \*, void \*);
+- [**HTTP_show_query**](#HTTP_show_query)(HTTP_t \*);
 - [**HTTP_show_header**](#HTTP_show_header)(HTTP_t \*);
-- [**HTTP_header_pop**](#HTTP_parse_res_raw)(HTTP_t \*);
+- [**HTTP_query_pop**](#HTTP_query_pop)(HTTP_t \*);
+- [**HTTP_header_pop**](#HTTP_header_pop)(HTTP_t \*);
 - [**HTTP_headers_clear**](#HTTP_headers_clear)(HTTP_t \*);
 - [**HTTP_dict_clear**](#HTTP_dict_clear)(HTTPDict_t \*\*);
 - [**HTTP_clear**](#HTTP_clear)(HTTP_t \*\*);
@@ -434,6 +441,22 @@ Typically is [HTTP_get_req_totalsize](#HTTP_get_req_totalsize) without body size
 - Return
 > Len of head of request http.
 
+## HTTP_query_get_val_with_key
+```c
+HTTPDict_t *HTTP_query_get_val_with_key(HTTP_t *http, const char *key);
+```
+Get a copy of the pointer to the query with key `key`.
+**/!\ This function return a pointer to a malloc, don't forget to use [HTTP_dict_clear](#HTTP_dict_clear) and free the pointer after use. /!\\**
+
+- Param `http`.
+> Pointer to http context.
+
+- Param `key`.
+> String key to find.
+
+- Return
+> NULL or a copy of pointer to the HTTPDict struct contains value of `key`. 
+
 ## HTTP_headers_get_val_with_key
 ```c
 HTTPDict_t *HTTP_headers_get_val_with_key(HTTP_t *http, const char *key);
@@ -495,9 +518,28 @@ Set version HTTP.
 - Return
 > `HTTP_OK` or `HTTP_ERR`.
 
+## HTTP_set_query
+```c
+int HTTP_set_query(HTTP_t *http, const char *strkey, const char *strval);
+```
+Set query HTTP.
+
+- Param `http`.
+> Pointer to http context.
+
+- Param `strkey`.
+> String key.
+
+- Param `strval`.
+> String value.
+
+- Return
+> `HTTP_OK` or `HTTP_ERR`.
+
+
 ## HTTP_set_header
 ```c
-int HTTP_set_header(HTTP_t *header, const char *strkey, const char *strval);
+int HTTP_set_header(HTTP_t *http, const char *strkey, const char *strval);
 ```
 Set header HTTP.
 
@@ -679,6 +721,15 @@ Parse http raw response.
 - Return
 > `HTTP_OK`, `HTTP_VERSION_ERR`, `HTTP_STATUS_ERR` or `HTTP_ERR`.
 
+## HTTP_show_query
+```c
+void HTTP_show_header(HTTP_t *http);
+```
+Print all key, value header use inside http request/response.
+
+- Param `http`.
+> Pointer to http context.
+
 ## HTTP_show_header
 ```c
 void HTTP_show_header(HTTP_t *http);
@@ -686,6 +737,15 @@ void HTTP_show_header(HTTP_t *http);
 Print all key, value header use inside http request/response.
 
 - Param `http`.
+> Pointer to http context.
+
+## HTTP_query_pop
+```c
+void HTTP_query_pop(HTTP_t *http);
+```
+Remove (pop) the last query set with [**HTTP_set_query**](#HTTP_set_query).
+
+- Param `http`
 > Pointer to http context.
 
 ## HTTP_header_pop
@@ -723,3 +783,42 @@ Clear http context.
 
 - Param `http`.
 > Address of pointer to http context.
+
+## HTTP_get_nb_query
+```c
+size_t HTTP_get_nb_query(HTTP_t *http);
+```
+Get number(s) of query set.
+
+- Param `http`.
+> Pointer to http context.
+
+- Return
+> Numbers of query. 
+
+## HTTP_get_nb_query
+```c
+size_t HTTP_get_nb_headers(HTTP_t *http);
+```
+Get number(s) of headers set.
+
+- Param `http`.
+> Pointer to http context.
+
+- Return
+> Numbers of headers. 
+
+## HTTP_parse_query
+```c
+int HTTP_parse_query(HTTP_t *http, void *raw);
+```
+Parse query string (`key=val[&]...`)
+
+- Param `http`.
+> Pointer to http context.
+
+- Param `raw`.
+> Pointer to query data to parse.
+
+- Return
+> `HTTP_OK` or `HTTP_ERR`.
