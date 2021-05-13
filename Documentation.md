@@ -53,6 +53,7 @@
 - [**HTTP_show_header**](#HTTP_show_header)(HTTP_t \*);
 - [**HTTP_query_pop**](#HTTP_query_pop)(HTTP_t \*);
 - [**HTTP_header_pop**](#HTTP_header_pop)(HTTP_t \*);
+- [**HTTP_query_clear**](#HTTP_query_clear)(HTTP_t \*);
 - [**HTTP_headers_clear**](#HTTP_headers_clear)(HTTP_t \*);
 - [**HTTP_dict_clear**](#HTTP_dict_clear)(HTTPDict_t \*\*);
 - [**HTTP_clear**](#HTTP_clear)(HTTP_t \*\*);
@@ -765,6 +766,15 @@ Clear key and value inside HTTPDict_t structure.
 
 - Param `dict`.
 > Address of pointer to HTTPDict_t structure with key, val to free.
+
+## HTTP_query_clear
+```c
+void HTTP_query_clear(HTTP_t *http);
+```
+Clear all query setted with [**HTTP_set_query**](#HTTP_set_query) or parsed.
+
+- Param `http`.
+> Pointer to http context.
 
 ## HTTP_headers_clear
 ```c
