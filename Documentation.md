@@ -46,8 +46,8 @@
 - [**HTTP_parse_res_raw**](#HTTP_parse_res_raw)(HTTP_t \*, void \*, size_t);
 - [**HTTP_show_header**](#HTTP_show_header)(HTTP_t \*);
 - [**HTTP_header_pop**](#HTTP_parse_res_raw)(HTTP_t \*);
-- [**HTTP_header_key_val_clear**](#HTTP_header_key_val_clear)(HTTPDict_t \*);
 - [**HTTP_headers_clear**](#HTTP_headers_clear)(HTTP_t \*);
+- [**HTTP_dict_clear**](#HTTP_dict_clear)(HTTPDict_t \*\*);
 - [**HTTP_clear**](#HTTP_clear)(HTTP_t \*\*);
 
 # Enumerations
@@ -439,7 +439,7 @@ Typically is [HTTP_get_req_totalsize](#HTTP_get_req_totalsize) without body size
 HTTPDict_t *HTTP_headers_get_val_with_key(HTTP_t *http, const char *key);
 ```
 Get a copy of the pointer to the header with key `key`.
-**/!\ This function return a pointer to a malloc, don't forget to use [HTTP_header_key_val_clear](#HTTP_header_key_val_clear) and free the pointer after use. /!\\**
+**/!\ This function return a pointer to a malloc, don't forget to use [HTTP_dict_clear](#HTTP_dict_clear) and free the pointer after use. /!\\**
 
 - Param `http`.
 > Pointer to http context.
@@ -697,14 +697,14 @@ Remove (pop) the last header set with [**HTTP_set_header**](#HTTP_set_header).
 - Param `http`
 > Pointer to http context.
 
-## HTTP_header_key_val_clear
+## HTTP_dict_clear
 ```c
-void HTTP_header_key_val_clear(HTTPDict_t *dict);
+void HTTP_dict_clear(HTTPDict_t **dict);
 ```
 Clear key and value inside HTTPDict_t structure.
 
 - Param `dict`.
-> Pointer to HTTPDict_t structure with key, val to free.
+> Address of pointer to HTTPDict_t structure with key, val to free.
 
 ## HTTP_headers_clear
 ```c
