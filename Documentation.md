@@ -18,6 +18,8 @@
 - [**space_chomp**](#space_chomp)(char \*);
 - [**long_to_str**](#long_to_str)(long, char \*, size_t);
 - [**HTTP_init**](#HTTP_init)(void);
+- [**HTTP_parse_req_raw**](#HTTP_parse_req_raw)(HTTP_t \*, void \*, size_t);
+- [**HTTP_parse_res_raw**](#HTTP_parse_res_raw)(HTTP_t \*, void \*, size_t);
 - [**HTTP_get_str_code**](#HTTP_get_str_code)(HTTP_t \*, status_code_t);
 - [**HTTP_get_method**](#HTTP_get_method)(HTTP_t \*);
 - [**HTTP_get_status_code**](#HTTP_get_status_code)(HTTP_t \*);
@@ -34,6 +36,8 @@
 - [**HTTP_get_nb_query**](#HTTP_get_nb_query)(HTTP_t \*);
 - [**HTTP_query_get_val_with_key**](#HTTP_headers_get_val_with_key)(HTTP_t   \*, const char \*);
 - [**HTTP_headers_get_val_with_key**](#HTTP_headers_get_val_with_key)(HTTP_t   \*, const char \*);
+- [**HTTP_make_raw_request**](#HTTP_make_raw_request)(HTTP_t \*, void \*, size_t);
+- [**HTTP_make_raw_response**](#HTTP_make_raw_response)(HTTP_t \*, void \*, size_t);
 - [**HTTP_set_status_code**](#HTTP_set_status_code)(HTTP_t \*, status_code_t);
 - [**HTTP_set_method**](#HTTP_set_method)(HTTP_t \*, method_t);
 - [**HTTP_set_version**](#HTTP_set_version)(HTTP_t \*, version_t);
@@ -42,12 +46,8 @@
 - [**HTTP_set_path**](#HTTP_set_path)(HTTP_t \*, char \*);
 - [**HTTP_method_to_str**](#HTTP_method_to_str)(HTTP_t \*, method_t);
 - [**HTTP_version_to_str**](#HTTP_version_to_str)(HTTP_t \*, version_t);
-- [**HTTP_make_raw_request**](#HTTP_make_raw_request)(HTTP_t \*, void \*, size_t);
-- [**HTTP_make_raw_response**](#HTTP_make_raw_response)(HTTP_t \*, void \*, size_t);
 - [**HTTP_read_body**](#HTTP_read_body)(HTTP_t \*, void \*, size_t);
 - [**HTTP_write_body**](#HTTP_write_body)(HTTP_t \*, void \*, size_t);
-- [**HTTP_parse_req_raw**](#HTTP_parse_req_raw)(HTTP_t \*, void \*, size_t);
-- [**HTTP_parse_res_raw**](#HTTP_parse_res_raw)(HTTP_t \*, void \*, size_t);
 - [**HTTP_parse_query**](#HTTP_parse_query)(HTTP_t \*, void \*);
 - [**HTTP_show_query**](#HTTP_show_query)(HTTP_t \*);
 - [**HTTP_show_header**](#HTTP_show_header)(HTTP_t \*);
