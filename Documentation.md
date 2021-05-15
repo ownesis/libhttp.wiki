@@ -1,5 +1,5 @@
 # Compound type
-- version_t : [enum verion](#Version)
+- version_t : [enum version](#Version)
 - status_code_t : [enum status_code](#status_code)
 - method_t : [enum Method](#Method)
 - HTTPerr : [enum HTTPerr](#HTTPerr)
